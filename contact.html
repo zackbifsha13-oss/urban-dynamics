@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Discuss a Project | Urban Dynamics</title>
+  <link rel="stylesheet" href="services.css">
+  <style>
+    .project { max-width: 720px; padding-block: 3rem; }
+    .project h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); margin-bottom: 1rem; }
+    form { display: grid; gap: 1rem; margin-block: 1.5rem; }
+    .fields { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+    label { display: grid; gap: .35rem; font-weight: bold; }
+    input, select, textarea { font: inherit; color: inherit; background: white; border: 1px solid #66796a; border-radius: 4px; padding: .65rem; width: 100%; }
+    textarea { resize: vertical; }
+    button.button { border: 0; cursor: pointer; justify-self: start; font: inherit; font-weight: bold; margin-top: 0; }
+    .note { font-size: .95rem; }
+  </style>
+</head>
+<body class="city-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="frame nav">
+      <a class="brand" href="./">Urban Dynamics</a>
+      <nav aria-label="Main navigation"><a href="cities.html">For cities</a><a href="fleet.html">For fleets</a></nav>
+    </div>
+  </header>
+  <main class="frame project" id="main">
+    <h1>Discuss a project</h1>
+    <p>Tell us what you’re planning and how we can reach you. Fields marked optional can be left blank.</p>
+    <form action="https://formsubmit.co/zachos@urbandynamics.gr" method="post">
+      <input type="hidden" name="_subject" value="New Urban Dynamics project enquiry">
+      <input type="hidden" name="_template" value="table">
+      <div class="fields">
+        <label>Full name<input name="name" autocomplete="name" required maxlength="120"></label>
+        <label>Email address<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+        <label>Organisation (optional)<input name="organisation" autocomplete="organization" maxlength="160"></label>
+        <label>Phone (optional)<input name="phone" type="tel" autocomplete="tel" maxlength="50"></label>
+      </div>
+      <label>Service
+        <select name="service" id="service" required>
+          <option value="">Select a service</option>
+          <option value="city">City micromobility</option>
+          <option value="repair">Fleet repair and refurbishment</option>
+          <option value="iot">IoT and fleet integration</option>
+          <option value="other">Other</option>
+        </select>
+      </label>
+      <label>Project details<textarea name="project_details" rows="6" required maxlength="4000" placeholder="Tell us about your location, fleet or project goals, and any target dates."></textarea></label>
+      <p class="note">FormSubmit processes this form and delivers your enquiry to Urban Dynamics by email.</p>
+      <button class="button" type="submit">Send project enquiry</button>
+    </form>
+    <p>Prefer email? <a href="mailto:zachos@urbandynamics.gr">zachos@urbandynamics.gr</a></p>
+  </main>
+  <script>
+    const service = new URLSearchParams(location.search).get('service');
+    if (['city', 'repair', 'iot'].includes(service)) {
+      document.querySelector('#service').value = service;
+    }
+  </script>
+</body>
+</html>
